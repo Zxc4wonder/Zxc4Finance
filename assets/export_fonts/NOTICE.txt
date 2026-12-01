@@ -1,0 +1,28 @@
+Meconomics offline PDF fonts
+
+Noto Sans SC and Noto Emoji are bundled solely for local document rendering.
+Both are distributed under the SIL Open Font License 1.1. See OFL.txt and
+OFL-NotoEmoji.txt. No font files are fetched while the app is running.
+
+Official upstream sources (downloaded 2026-11-11):
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+https://github.com/google/fonts/tree/main/ofl/notoemoji
+
+NotoSansSC[wght].ttf SHA-256:
+a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da
+NotoEmoji[wght].ttf SHA-256:
+de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551
+
+The bundled TTFs are static instances at weight 400, produced using
+FontTools 4.68.0:
+instantiateVariableFont(TTFont(source), {'wght': 400}, updateFontNames=True).
+Zero-contour glyphs are serialized as explicit 12-byte empty glyph records.
+This prevents the PDF library from reading the next glyph at a shared loca
+offset (which would render visible marks for variation selectors and ZWJ).
+No character subset was removed. Runtime PDF generation embeds only the
+glyphs used in that document.
+
+NotoSansSC-Regular.ttf SHA-256:
+407efeae68acdcbd1d5f7cd1950768178c432fd4b225ecf483d33a949abca31c
+NotoEmoji-Regular.ttf SHA-256:
+a72b7f401f37a77baef62c5a038ac23c9a724098e893440a60e24156a2399e4a
